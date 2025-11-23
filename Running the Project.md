@@ -46,7 +46,7 @@ This section contains parameters that control which results are computed and plo
 | `observables` | A three-dimensional array specifying which observables to generate plots for. (See [TODO]) Note that regardless of this value, all computed values (for all observables) will be exported to CSV files. (See [TODO]) |
 
 > [!IMPORTANT]
-> Throughout the codebase, (including here), temperature refers to the physical temperature in Kelvin multiplied by the Boltzmann constant ($ k_B $). This avoids the need to constantly carry around factors of $ k_B $ everywhere.
+> Throughout the codebase, (including here), temperature refers to the physical temperature in Kelvin multiplied by the Boltzmann constant ($k_B$). This avoids the need to constantly carry around factors of $k_B$ everywhere.
 
 > [!CAUTION]
 > This page is under construction. I'm committing my changes now, but I still need to finish writing this section. What follows is some notes for myself on what to include:
