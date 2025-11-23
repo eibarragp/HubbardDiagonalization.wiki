@@ -9,7 +9,7 @@ Before diving into the details, I want to give a brief overview of what this gui
 > [!NOTE]
 > This documentation makes use of GitHub's markdown syntax. If you are reading this locally or in another markdown viewer, you may miss out on some nicer formatting features.
 
-Secondly, I've done my best to include helpful comments throughout the source code to help make the specifics of each part of the codebase clear. This documentation is meant to supplement those comments, not replace them. As such, I will often skip over specific implementation details/edge cases/syntax quirks/etc. in favor of more high-level explanations and pseudocode. For the full details, please refer to the source code itself.
+Secondly, I've done my best to include helpful comments throughout the source code to help make the specifics of each part of the codebase clear. This documentation is meant to supplement those comments, not replace them. As such, I will often skip over specific implementation details/edge cases/syntax quirks/etc. in favor of more high-level explanations and pseudocode. For the full details, please refer to the source code itself. I also recommend you check out [`RepositoryLayout.md`](https://github.com/eibarragp/HubbardDiagonalization/blob/master/RepositoryLayout.md) for a quick summary of how this repository is structured.
 
 This brings us to the next point: I will be assuming that you understand the basic concepts/syntax of both Julia and the Hubbard model. I will attempt to highlight the relevant parts of both, but if you are unfamiliar with either, get some documentation ready to refer to as you read through this guide.
 
