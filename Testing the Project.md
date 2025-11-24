@@ -1,3 +1,5 @@
+Like any great project, there are a number of built-in methods to ensure the code is functioning as expected. This section describes how to use these testing features.
+
 # Debug Mode
 If you want to diagnose the program's behavior, you can run it in debug mode using the command `make debug`. This will run the simulation and generate additional logging output to help trace the program's execution. This includes values such as the generated Hamiltonian blocks/eigenvalues and eigenvectors/observables/etc. The program's console output will be copied to `output/debug.log`.
 
