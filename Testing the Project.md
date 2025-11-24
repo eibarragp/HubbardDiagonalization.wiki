@@ -1,6 +1,6 @@
 Like any great project, there are a number of built-in methods to ensure the code is functioning as expected. This section describes how to use these testing features.
 
-![The company tried to document how often employees were celebrating Software Testing Day, but their recordkeeping system kept mysteriously crashing.](https://imgs.xkcd.com/comics/software_testing_day.png)
+![xkcd #2928 "Software Testing Day"](https://imgs.xkcd.com/comics/software_testing_day.png "The company tried to document how often employees were celebrating Software Testing Day, but their recordkeeping system kept mysteriously crashing.")
 
 <sub>Image Source: [xkcd #2928](https://xkcd.com/2928/) by Randall Munroe [CC-BY-NC 2.5](https://xkcd.com/license.html)</sub>
 

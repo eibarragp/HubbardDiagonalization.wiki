@@ -4,7 +4,7 @@ Hello! Welcome to the Hubbard Diagonalization Project documentation :D
 
 This project provides a system that characterizes the Hubbard model under various sets of system parameters and uses Exact-Diagonalization (ED) to determine statistical characteristics of the system under various temperatures and chemical potentials.
 
-![The most ridiculous offender of all is the sudoers man page, which for 15 years has started with a 'quick guide' to EBNF, a system for defining the grammar of a language. 'Don't despair', it says, 'the definitions below are annotated.'](https://imgs.xkcd.com/comics/manuals.png)
+![xkcd #1343 "Manuals"](https://imgs.xkcd.com/comics/manuals.png "The most ridiculous offender of all is the sudoers man page, which for 15 years has started with a 'quick guide' to EBNF, a system for defining the grammar of a language. 'Don't despair', it says, 'the definitions below are annotated.'")
 
 <sub>Image Source: [xkcd #1343](https://xkcd.com/1343/) by Randall Munroe [CC-BY-NC 2.5](https://xkcd.com/license.html)</sub>
 

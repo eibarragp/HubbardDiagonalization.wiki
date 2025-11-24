@@ -1,6 +1,6 @@
 Here, we'll discuss how to setup and run the project on your local machine.
 
-!['Copy and paste from a random thread on a website' is the hardest to predict, and depends on the specific website, programming language, tone of the description, and current phase of the moon.](https://imgs.xkcd.com/comics/will_it_work.png)
+![xkcd #1742 "Will it work?"](https://imgs.xkcd.com/comics/will_it_work.png "'Copy and paste from a random thread on a website' is the hardest to predict, and depends on the specific website, programming language, tone of the description, and current phase of the moon.")
 
 <sub>Image Source: [xkcd #1742](https://xkcd.com/1742/) by Randall Munroe [CC-BY-NC 2.5](https://xkcd.com/license.html)</sub>
 
