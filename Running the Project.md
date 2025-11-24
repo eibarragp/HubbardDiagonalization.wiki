@@ -42,8 +42,8 @@ This section contains parameters that control which results are computed and plo
 | `u_step` | The step size between consecutive chemical potentials. |
 | `T_fixed_plots` | A list of fixed temperatures at which to generate plots of observables as functions of chemical potential. |
 | `u_fixed_plots` | A list of fixed chemical potentials at which to generate plots of observables as functions of temperature. |
-| `overlay_data` | A path to a directory containing CSV files to overlay on the generated plots. (See [TODO]) A value of `"none"` can be used to indicate that no overlay should be used. |
-| `observables` | A three-dimensional array specifying which observables to generate plots for. (See [TODO]) Note that regardless of this value, all computed values (for all observables) will be exported to CSV files. (See [TODO]) |
+| `overlay_data` | A path to a directory containing CSV files to overlay on the generated plots. (See [Overlaying CSV Data](#overlaying-csv-data)) A value of `"none"` can be used to indicate that no overlay should be used. |
+| `observables` | A three-dimensional array specifying which observables to generate plots for. (See [Specifying the Observables to Plot](#specifying-the-observables-to-plot)) Note that regardless of this value, all computed values (for all observables) will be exported to CSV files. (See [Understanding the Output](#understanding-the-output)) |
 
 > [!IMPORTANT]
 > Throughout the codebase, (including here), temperature refers to the physical temperature in Kelvin multiplied by the Boltzmann constant ($k_B$). This avoids the need to constantly carry around factors of $k_B$ everywhere.
@@ -53,14 +53,14 @@ In order to overlay CSV data onto the generated plots, the `overlay_data` parame
 
 The directory must contain the files `mu_vals.csv` and `T_vals.csv`, which contain the chemical potential and temperature values of the dataset, respectively, in the first column. Additionally, for each observable to be overlaid, there must be a corresponding CSV file named `<observable_name>.csv` containing the observable's values in a 2D grid with temperatures along the rows and chemical potentials along the columns. All CSV files must not contain headers.
 
-This enables allows `<observable_name>` to be used in the overlay section of the `observables` parameter. (See [TODO])
+This enables allows `<observable_name>` to be used in the overlay section of the `observables` parameter. (See [Specifying the Observables to Plot](#specifying-the-observables-to-plot))
 
 ### Specifying the Observables to Plot
 In order to avoid cluttering the generated plots with too many observables, the `observables` parameter may be used to specify which observables to plot and split them over a number of subplots. This parameter is a three-dimensional array, but it makes more sense to think of it as a list of lists of lists.
 
-The outermost list contains one entry for each subplot to generate. Each subplot entry is itself a list containing exactly two lists (either of which may be empty). The first list contains the names of the generated observables to plot. These can refer to any of the observables defined in by the code. (See [TODO]) The second list contains the names of any observables to overlay from the CSV files specified in the `overlay_data` parameter. (See [TODO])
+The outermost list contains one entry for each subplot to generate. Each subplot entry is itself a list containing exactly two lists (either of which may be empty). The first list contains the names of the generated observables to plot. These can refer to any of the observables defined in by the code. (See [TODO]) The second list contains the names of any observables to overlay from the CSV files specified in the `overlay_data` parameter. (See [Overlaying CSV Data](#overlaying-csv-data))
 
-See [TODO] for an explanation of how the generated plots are structured.
+See [Understanding the Output](#understanding-the-output) for an explanation of how the generated plots are structured.
 
 ## `graph` (Graph Parameters)
 These parameters define the structure of the graph on which the Hubbard model is simulated. At the moment, this contains the single parameter `num_sites`, which specifies the number of sites in the graph. The constructed graph will take the form of a linear chain with periodic boundary conditions. In the future, support for additional graph structures will be added, and this section will be updated accordingly.
@@ -86,8 +86,8 @@ Some parts of the simulation can take advantage of multiple CPU cores to speed u
 # Understanding the Output
 All output files are saved in the `output/` directory. This includes generated plots in PNG format and CSV files containing the computed observables at each combination of temperature and chemical potential.
 
-The CSV files are named according to the observable they contain (e.g., `Energy.csv`) and contain a 2D grid of values with temperatures along the rows and chemical potentials along the columns. The first row and first column contain the corresponding chemical potential and temperature values, respectively (for ease of reference).
+The CSV files are named according to the observable they contain (e.g., `Energy.csv`) and contain a 2D grid of values with temperatures along the rows and chemical potentials along the columns. The first row and first column contain the corresponding chemical potential and temperature values, respectively (for ease of reference). These are generated for every computed observable at every combination of temperature and chemical potential, regardless of whether they are plotted or not.
 
-Because it would be unreasonable to plot all of this data, plots are only generated for specific fixed values of temperature and chemical potential. (See [TODO]) Each plot is saved as a PNG file named according to the fixed parameter value (e.g., `observable_data_<T|u>_<value>.png`). Each plot contains one or more subplots, as specified in the `observables` parameter of the configuration file. (See [TODO])
+Because it would be unreasonable to plot all of this data, plots are only generated for specific fixed values of temperature and chemical potential. (See [`plot` Plotting Parameters](#plot-plotting-parameters)) Each plot is saved as a PNG file named according to the fixed parameter value (e.g., `observable_data_<T|u>_<value>.png`). Each plot contains one or more subplots, as specified in the `observables` parameter of the configuration file. (See [Specifying the Observables to Plot](#specifying-the-observables-to-plot))
 
-Each plot is divided into multiple subplots (as specified in the `observables` parameter). Each subplot contains one or more curves corresponding to the generated observables specified for that subplot, as well as data from CSV files overlaid as dashed lines. (See [TODO]) Each plot will also have a title containing the most-relevant parameters of the simulation.
+Each plot is divided into multiple subplots (as specified in the `observables` parameter). Each subplot contains one or more curves corresponding to the generated observables specified for that subplot, as well as data from CSV files overlaid as dashed lines. (See [Overlaying CSV Data](#overlaying-csv-data)) Each plot will also have a title containing the most-relevant parameters of the simulation.
