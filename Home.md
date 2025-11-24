@@ -11,7 +11,7 @@ This project provides a system that characterizes the Hubbard model under variou
 ## How to read this documentation
 Before diving into the details, I want to give a brief overview of what this guide is and what it isn't. Firstly,
 > [!NOTE]
-> This documentation makes use of GitHub's markdown syntax. If you are reading this locally or in another markdown viewer, you may miss out on some nicer formatting features.
+> This documentation makes use of GitHub's flavor markdown syntax and extensions. If you are reading this locally or in another markdown viewer, you may miss out on some nicer formatting features.
 
 > [!NOTE]
 > This section isn't actually that relevant yet as I haven't gotten the chance yet to dive into explaining implementation.
