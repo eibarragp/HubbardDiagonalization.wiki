@@ -51,7 +51,7 @@ This section contains parameters that control which results are computed and plo
 ### Overlaying CSV Data
 In order to overlay CSV data onto the generated plots, the `overlay_data` parameter may be set to a path (either absolute or relative to the project root) to a directory containing the relevant CSV files. This path may traverse through an arbitrary number of zip files (e.g., `data/overlays.zip/dir/more_data.zip/overlay_files`) or none at all.
 
-The directory must contain the files `mu_vals.csv` and `T_vals.csv`, which contain the chemical potential and temperature values of the dataset, respectively, in the first column. Additionally, for each observable to be overlaid, there must be a corresponding CSV file named `<observable_name>.csv` containing the observable's values in a 2D grid with temperatures along the rows and chemical potentials along the columns. All CSV files must not contain headers.
+The directory must contain the files `mu_vals.csv` and `T_vals.csv`, which contain the chemical potential and temperature values of the dataset, respectively, in the first column. Additionally, for each observable to be overlaid, there must be a corresponding CSV file named `<observable_name>.csv` containing the observable's values in a 2D grid with temperatures along the rows and chemical potentials along the columns. All CSV files must not contain headers. Some files of this format are included as part of the [Grids Test](Testing-the-Project#grids-test) and can be used as examples.
 
 This enables allows `<observable_name>` to be used in the overlay section of the `observables` parameter. (See [Specifying the Observables to Plot](#specifying-the-observables-to-plot))
 
@@ -74,17 +74,11 @@ Once you have configured the simulation parameters to your liking, you can run t
 > [!TIP]
 > You can run `make clean` to delete all files in the `output/` directory in order to start fresh!
 
-## Debug-Mode
-If you want to diagnose the program's behavior, you can run it in debug mode using the command `make debug`. This will run the simulation with additional logging output to help trace the program's execution. The program's console output will be copied to `output/debug.log`.
-
-> [!CAUTION]
-> This mode generates a LOT of output. It is recommend to only use it for small systems. I also have not tested it with multi-threading enabled, but my guess is that it will likely jumble the output log, making the context hard to follow. It is recommended to disable multi-threading when using debug mode.
+## Multi-Threading
+Some parts of the simulation can take advantage of multiple CPU cores to speed up execution. To enable multi-threading, set the `JULIA_NUM_THREADS` environment variable to the desired number of threads before running the simulation. See [the Julia documentation](https://docs.julialang.org/en/v1/manual/multi-threading/) for more details.
 
 > [!TIP]
-> If running the simulation manually (i.e., not using the `Makefile`), you can enable debug mode by passing the `--debug` flag to the script.
-
-## Multi-Threading
-Some parts of the simulation can take advantage of multiple CPU cores to speed up execution. To enable multi-threading, set the `JULIA_NUM_THREADS` environment variable to the desired number of threads before running the simulation.
+> If you are running the project manually, you can also use the `--threads` flag to set the number of available threads.
 
 # Understanding the Output
 All output files are saved in the `output/` directory. This includes generated plots in PNG format and CSV files containing the computed observables at each combination of temperature and chemical potential.
