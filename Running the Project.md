@@ -71,6 +71,9 @@ Once you have configured the simulation parameters to your liking, you can run t
 > [!CAUTION]
 > The script does not clear the `output/` directory before running. If you run the simulation multiple times, it will retain any old files that are not re-generated in more-recent runs. Ensure that you do not confuse old output files with ones generated from the current run.
 
+> [!TIP]
+> You can run `make clean` to delete all files in the `output/` directory in order to start fresh!
+
 ## Debug-Mode
 If you want to diagnose the program's behavior, you can run it in debug mode using the command `make debug`. This will run the simulation with additional logging output to help trace the program's execution. The program's console output will be copied to `output/debug.log`.
 
