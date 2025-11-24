@@ -1,5 +1,9 @@
 Like any great project, there are a number of built-in methods to ensure the code is functioning as expected. This section describes how to use these testing features.
 
+![The company tried to document how often employees were celebrating Software Testing Day, but their recordkeeping system kept mysteriously crashing.](https://imgs.xkcd.com/comics/software_testing_day.png)
+
+<sub>Image Source: [xkcd #2928](https://xkcd.com/2928/) by Randall Munroe [CC-BY-NC 2.5](https://xkcd.com/license.html)</sub>
+
 # Debug Mode
 If you want to diagnose the program's behavior, you can run it in debug mode using the command `make debug`. This will run the simulation and generate additional logging output to help trace the program's execution. This includes values such as the generated Hamiltonian blocks/eigenvalues and eigenvectors/observables/etc. The program's console output will be copied to `output/debug.log`.
 
