@@ -6,7 +6,7 @@ Here, we'll discuss how to setup and run the project on your local machine.
 
 
 # Prerequisites
-This project requires that you have installed Julia version 1.12 or higher. It probably works with earlier versions, but I haven't tested them, and you're likely to run into dependency conflicts. If you really want to try running on an earlier version, you can delete the erroring `compat` lines in `Project.toml`.
+This project requires that you have installed Julia version 1.11 or higher. It probably works with earlier versions, but I haven't tested them, and you're likely to run into dependency conflicts. If you really want to try running on an earlier version, you can delete the erroring `compat` lines in `Project.toml`.
 
 Additionally, in order to use the provided `Makefile`, you will need to have GNU Make installed on your system. If you don't have it, you can still run the Julia commands manually, but using the `Makefile` is more convenient, so I recommend installing it.
 
@@ -49,6 +49,7 @@ This section contains parameters that control which results are computed and plo
 | `u_fixed_plots` | A list of fixed chemical potentials at which to generate plots of observables as functions of temperature. |
 | `overlay_data` | A path to a directory containing CSV files to overlay on the generated plots. (See [Overlaying CSV Data](#overlaying-csv-data)) A value of `"none"` can be used to indicate that no overlay should be used. |
 | `observables` | A three-dimensional array specifying which observables to generate plots for. (See [Specifying the Observables to Plot](#specifying-the-observables-to-plot)) Note that regardless of this value, all computed values (for all observables) will be exported to CSV files. (See [Understanding the Output](#understanding-the-output)) |
+| `nlce_orders` | The NLCE orders to plot. See [TODO] |
 
 > [!IMPORTANT]
 > Throughout the codebase, (including here), temperature refers to the physical temperature in Kelvin multiplied by the Boltzmann constant ($k_B$). This avoids the need to constantly carry around factors of $k_B$ everywhere.
@@ -68,7 +69,7 @@ The outermost list contains one entry for each subplot to generate. Each subplot
 See [Understanding the Output](#understanding-the-output) for an explanation of how the generated plots are structured.
 
 ## `graph` (Graph Parameters)
-These parameters define the structure of the graph on which the Hubbard model is simulated. At the moment, this contains the single parameter `num_sites`, which specifies the number of sites in the graph. The constructed graph will take the form of a linear chain with periodic boundary conditions. In the future, support for additional graph structures will be added, and this section will be updated accordingly.
+These parameters define the structure of the graph on which the Hubbard model is simulated. At the moment, this contains the single parameter `num_sites`, which specifies the number of sites in the graph. The constructed graph will take the form of a linear chain with periodic boundary conditions. In the future, support for additional graph structures may be added, and this section will be updated accordingly.
 
 # Running the Simulation
 Once you have configured the simulation parameters to your liking, you can run the simulation using `make run` (or just `make`) in the project directory. This will execute the simulation with parameters from `SimulationConfig.toml`, and generate the plots and CSV files in the `output/` directory.
@@ -84,6 +85,27 @@ Some parts of the simulation can take advantage of multiple CPU cores to speed u
 
 > [!TIP]
 > If you are running the project manually, you can also use the `--threads` flag to set the number of available threads.
+
+## More Advanced Simulations
+The Makefile only allows for running the simulation with parameters from `SimulationConfig.toml`. However, for more advanced use-cases the main script can be run directly by running `julia --project=. src/Main.jl [global_args] <command> [command_args]` in the project root directory. A description of the available arguments can be found by running with `--help` (eg. `julia --project=. src/Main.jl --help` or `julia --project=. src/Main.jl <command> --help`) or by examining the `parse_cli()` function in `Main.jl`.
+
+Because those descriptions already exist, I will not describe them in-depth here, but I will go over the basic commands and their purposes:
+| Command | Description |
+|---------|-------------|
+| `simple` | Runs a simulation using the parameters from `SimulationConfig.toml`. This is the same command used by `make run`. |
+| `diagonalize` | Diagonalizes and computes observables for a single cluster specified by the cluster info file. The command requires that you provided a cluster index. This starts at 1 and increments up to the number of clusters specified in the cluster info file. |
+| `merge` | Performs NLCE on the computed observables from the `diagonalize` command. |
+
+> [!IMPORTANT]
+> When passing results to the `merge` command, they must be specified in the same order as they were computed by the `diagonalize` command. E.g., the first entry must be the result of the `diagonalize` command with cluster index 1, the second entry must be the result of the `diagonalize` command with cluster index 2, and so on.
+>
+> Additionally, `SimulationConfig.toml` must have been the same for all `diagonalize` calls and for the call to `merge`. This is because of various consistency assumptions made throughout the code and may be relaxed in the future.
+
+> [!WARNING]
+> The cluster indices used by the codebase do NOT correspond to the order they are defined in the cluster info file. Do not assume that they are the same! For details, see [TODO].
+
+### Cluster Info File
+Note that some of the arguments above refer to a "cluster info file". This is a file containing information about the clusters used in the NLCE calculations. This file should be available to the research group as `nlce_triangle_iso_8.json`, however, because it is the product of unreleased research, I will not be documenting it here unless I receive an explicit go-ahead. I have also added it to the gitignore. If you are part of the research group and have any questions about its format, please reach out to me, Prof Ibarra, or another member of the group directly.
 
 # Understanding the Output
 All output files are saved in the `output/` directory. This includes generated plots in PNG format and CSV files containing the computed observables at each combination of temperature and chemical potential.
