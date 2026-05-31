@@ -34,6 +34,11 @@ This section contains the parameters that define the Hubbard model and simulatio
 > The names used in this section correspond to the variable names used in the code. Whenever you see one of the above names used, it is (almost certainly) referring to the value specified in this section of the config file.
 
 ## `plot` (Plotting Parameters)
+> [!NOTE]
+> The built-in plotter is deprecated and will no longer be automatically run outside of `simple` mode. It can be reenabled by passing `--generate-plots` in the CLI args. That being said, the `[T/u]_[min/max/step/count/is_log]` arguments are still used to determine which datapoints to compute and must be specified.
+>
+> See [TODO] for a description of the new plotting behavior
+
 This section contains parameters that control which results are computed and plotted.
 | Parameter | Description |
 |-----------|-------------|
@@ -41,7 +46,9 @@ This section contains parameters that control which results are computed and plo
 | `height` | The height of the generated plots (in pixels). |
 | `T_min` | The minimum temperature to compute and plot. |
 | `T_max` | The maximum temperature to compute and plot. |
-| `T_step` | The step size between consecutive temperatures. |
+| `T_is_log` | If `true`, the computed temperatures will be spaced logarithmically. Otherwise, they will be spaced linearly. |
+| `T_step` | The step size between consecutive temperatures. Only used in linear T mode. |
+| `T_count` | The number of T datapoints to compute. Only used in logarithmic T mode. |
 | `u_min` | The minimum chemical potential to compute and plot. |
 | `u_max` | The maximum chemical potential to compute and plot. |
 | `u_step` | The step size between consecutive chemical potentials. |
@@ -75,13 +82,13 @@ These parameters define the structure of the graph on which the Hubbard model is
 Once you have configured the simulation parameters to your liking, you can run the simulation using `make run` (or just `make`) in the project directory. This will execute the simulation with parameters from `SimulationConfig.toml`, and generate the plots and CSV files in the `output/` directory.
 
 > [!CAUTION]
-> The script does not clear the `output/` directory before running. If you run the simulation multiple times, it will retain any old files that are not re-generated in more-recent runs. Ensure that you do not confuse old output files with ones generated from the current run.
+> The script does not clear the `output/` directory before running. If you run the simulation multiple times, it will retain any old files that are x re-generated in more-recent runs. Ensure that you do not confuse old output files with ones generated from the current run.
 
 > [!TIP]
 > You can run `make clean` to delete all files in the `output/` directory in order to start fresh!
 
 ## Multi-Threading
-Some parts of the simulation can take advantage of multiple CPU cores to speed up execution. To enable multi-threading, set the `JULIA_NUM_THREADS` environment variable to the desired number of threads before running the simulation. See [the Julia documentation](https://docs.julialang.org/en/v1/manual/multi-threading/) for more details.
+Some parts of the simulation can take advantage of multiple CPU cores to speed up execution. To enable multi-threading, set the `JULIA_NUM_THREADS` environment variable to the desired number of threads before running the simulation. Additionally, you may allocate additional threads to Julia's garbage collector by setting the `JULIA_NUM_GC_THREADS` environment variable.e See [the Julia documentation](https://docs.julialang.org/en/v1/manual/multi-threading/) for more details. [[TODO: ADD GC Ref]]
 
 > [!TIP]
 > If you are running the project manually, you can also use the `--threads` flag to set the number of available threads.
