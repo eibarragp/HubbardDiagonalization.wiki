@@ -37,7 +37,7 @@ This section contains the parameters that define the Hubbard model and simulatio
 > [!NOTE]
 > The built-in plotter is deprecated and will no longer be automatically run outside of `simple` mode. It can be reenabled by passing `--generate-plots` in the CLI args. That being said, the `[T/u]_[min/max/step/count/is_log]` arguments are still used to determine which datapoints to compute and must be specified.
 >
-> See [TODO] for a description of the new plotting behavior
+> See [Plotting Resummation Output](Plotting-Resummation-Output) for a description of the new plotting behavior
 
 This section contains parameters that control which results are computed and plotted.
 | Parameter | Description |

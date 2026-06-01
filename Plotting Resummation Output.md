@@ -1,9 +1,11 @@
 In order to make it possible to easily generate many different views of the merged datasets, we've developed a custom plotting application. This app takes a generalized configuration in the TOML format which specifies what data to plot and how to style it. By passing this file along with references to all of the relevant results, you can easily generate whatever niche plots suit your needs.
 
-[XKCD]
+![xkcd #2023 "Y-Axis"](https://imgs.xkcd.com/comics/y_axis.png "We've also developed the semi-semi-log scale, where the Y-axis for the left half of the graph is a log scale but on the right half it isn't.")
+
+<sub>Image Source: [xkcd #2023](https://xkcd.com/2023/) by Randall Munroe [CC-BY-NC 2.5](https://xkcd.com/license.html)</sub>
 
 # Running the Plotter
-After you have [setup your environment](Running-the-Project#Setting-Ip-Your-Environment), the plotting app can be invoked by running the command `julia --project=. src/Plotter.jl <path to plotting configuration file> <data directories...>` from the base of the repo. The data directories should be folders containing the results of one or more `merge` runs from the main script. Each dataset must have been generated with the same `num_colors` and `t` parameters.
+After you have [setup your environment](Running-the-Project#Setting-Up-Your-Environment), the plotting app can be invoked by running the command `julia --project=. src/Plotter.jl <path to plotting configuration file> <data directories...>` from the base of the repo. The data directories should be folders containing the results of one or more `merge` runs from the main script. Each dataset must have been generated with the same `num_colors` and `t` parameters.
 
 # Specifying the Plotting Configuration
 The plot configuration is set by a TOML configuration file. Each top-level section (beginning with `[<key>]`) denotes an individual plot or a collection of plots with similar settings (hereafter referred to as a "figure"). The value of `<key>` is only used as a user-defined identifier for the figure and does not affect the resulting plot(s). It is free to take any value allowed by TOML with the exception of the reserved name `defaults`.
@@ -67,6 +69,13 @@ Fixed values are also specified as an array, however, rather than being interpre
 ### Overlaying Data
 Overlays allow you to put multiple possible options for a fixed value on the same plot. They take the same form as Fixed-Value Ranges except with an extra leading parameter that specifies which variable should be overlaid. Accepted values are `"T"`, `"u"`, and `"U"`. Thus, an overlay specification may look like `overlay = ["u", 2, 3.5]` or `overlay = ["U", 1, 1, 10]`. The former overlays two plots against each other: One with `μ = 2` and one with `μ = 3.5`. The latter overlays ten plots showcasing values of `U=1` to `U=10` in size `1` increments.
 
+## Specifying Prefixes
+The `prefixes` parameter allows you to specify one or more resummation methods to include in the plot. The term "prefix" comes from the fact that the name of the resummation method is prefixed to the order in the filename (e.g. `NLCE` for `NLCE_Order_2.csv`).
+
+The value of `prefixes` should be a dictionary mapping prefix names to their settings. At the moment, the only recognized setting is `orders`, which specifies which orders of the given resummation method to include in the plot. This should be an array of integers. (e.g. `prefixes.NLCE.orders = [1, 2, 3]`) The choice to make each prefix a dictionary was made for readability and to allow for future expansion.
+
+All specified prefixes and orders will be shown in the same (every) plot.
+
 ## Which figures will be generated?
 The plotter generates figures using a matrix method. That is, the plotter will generate every figure which can be generated from the provided information. This means that for every observable, the plotter will attempt to generate a plot for every `X_range` axis specified.
 
@@ -85,4 +94,4 @@ The plotter only plots values that it determines are converged. This behavior is
 
 If all of those attempts fail, the plotter gives up and skips convergence testing, instead printing a warning.
 
-Once it has an order to compare against, the plotter searches for the smallest T value at which the two datasets can be considered converged. Two values are considered converged if they are within `atol` of each other OR their normalized difference $|(v_1 - v_2) / v_1 |$ is less than `rtol`. In order to prevent false-positives, the plotter will only consider two values to be converged if this condition is met for the current value AND all values computed at higher values of `T` (within the same dataset). The plot is then clipped to only the converged values.
+Once it has an order to compare against, the plotter searches for the smallest T value at which the two datasets can be considered converged. Two values are considered converged if they are within `atol` of each other OR their normalized difference $\left|\frac{v_1 - v_2}{v_1}\right|$ is less than `rtol`. In order to prevent false-positives, the plotter will only consider two values to be converged if this condition is met for the current value AND all values computed at higher values of `T` (within the same dataset). The plot is then clipped to only the converged values.
