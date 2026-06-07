@@ -86,7 +86,7 @@ The first fixed value will then take on the values from the `fixed_Y` range. If 
 Now, you may have noticed that I specified that each fixed "value" (singular) is assigned from a range (multiple). This is because once the relevant values have been determined, a plot is generated for every possible observable_id-axis-fixed_value_1-fixed_value_2 configuration. This makes it trivial to view the data over a wide number of configurations.
 
 ## Convergence Testing
-The plotter only plots values that it determines are converged. This behavior is controlled by the `atol` and `rtol` value. Firstly, for whichever [prefix-order pair](#specifying-prefixes) is being considered, the plotter searches for another order of the same prefix to compare against. For an order `order` dataset, additional orders are searched in the following order:
+When plotting with respect to T, the plotter only plots values that it determines are converged. This behavior is controlled by the `atol` and `rtol` value. Firstly, for whichever [prefix-order pair](#specifying-prefixes) is being considered, the plotter searches for another order of the same prefix to compare against. For an order `order` dataset, additional orders are searched in the following order:
 1) The next highest order (`order + 1`)
 2) The smallest order requested by the user (in `<prefix>.orders`) that is larger than `order`
 3) The previous order (`order - 1`)
