@@ -24,6 +24,7 @@ If a figure defines a setting with the same name, the figure-specific setting wi
 ## Figure Parameters
 Each figure takes the following general parameters
 | Name | Type | Default Value | Description |
+| ---- | ---- | ------------- | ----------- |
 | `title` | [Formatted String](#formatted-strings) | *Required* | Specifies the title to display on the figure. |
 | `filename` | [Formatted String](#formatted-strings) | *Required* | Sets the filename to use for the figure. |
 | `observables.ids` | Array of Strings | `[]` | Selects the ids of observables to generate plots for. These should match the names as they appear in the generated output files. (e.g. `C_spin` for `C_spin_NLCE_Order_2.csv`) |
@@ -42,6 +43,7 @@ Each figure takes the following general parameters
 ### Formatted Strings
 When naming plots it is often desirable to change the names to reflect the data expressed in the plot. This is especially crucial for `filename`s as if two plots share the same name, one of them will be overwritten. Thus, in order to prevent having to write a new configuration for each name, the `title` and `filename` parameters accept a formatted string. A table of recognized format codes is below:
 | Code | Value |
+| ---- | ----- |
 | `%%` | The literal `"%"` |
 | `%oi` | Id of the observable being plotted |
 | `%on` | Name of the observable being plotted |
