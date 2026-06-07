@@ -33,7 +33,7 @@ Each figure takes the following general parameters
 | `fixed_[T/u]` | [Fixed Range](#fixed-value-ranges) | `[]` | Specifies the fixed value(s) at which to generate plots. |
 | `fixed_U` | [Fixed Range](#fixed-value-ranges) | *Inferred from input data* | Specifies the fixed value(s) of U at which to generate plots. |
 | `overlay` | [Overlay](#overlaying-data) | *No overlay* | Allows overlaying multiple plots with various selections for one fixed value. If specified, the corresponding `fixed_X` term is not necessary. |
-| `atol`/`rtol` | Number | `1e-3`/`0.05 | The absolute/relative tolerance within which plots will be considered converged. (See [Convergence Testing](#convergence-testing)) |
+| `atol`/`rtol` | Number | `1e-3`/`0.05` | The absolute/relative tolerance within which plots will be considered converged. (See [Convergence Testing](#convergence-testing)) |
 | `name_num_round_digits` | `3` | Integer | The number of digits (after the decimal) to round numbers to in [formatted strings](#formatted-strings). |
 | `prefixes` | Dictionary | `{}` | See [Specifying Prefixes](#specifying-prefixes) |
 | `color_palette` | String | `coolwarm` | The name of a color scheme from `ColorSchemes.jl` to use for determining overlay-plot colors. This should be used instead of `plot_params.color_palette` |
@@ -41,7 +41,7 @@ Each figure takes the following general parameters
 | `series_params` | Dictionary | `{}` | Additional parameters to pass to `Plots.jl` when plotting each data-series. |
 
 ### Formatted Strings
-When naming plots it is often desirable to change the names to reflect the data expressed in the plot. This is especially crucial for `filename`s as if two plots share the same name, one of them will be overwritten. Thus, in order to prevent having to write a new configuration for each name, the `title` and `filename` parameters accept a formatted string. A table of recognized format codes is below:
+When naming plots, it is often desirable to change the names to reflect the data expressed in the plot. This is especially crucial for `filename`s as if two plots share the same name, one of them will be overwritten. Thus, in order to prevent having to write a new configuration for each name, the `title` and `filename` parameters accept a formatted string. A table of recognized format codes is below:
 | Code | Value |
 | ---- | ----- |
 | `%%` | The literal `"%"` |
@@ -69,7 +69,7 @@ To specify the domain over which data should be plotted, the plotter takes an ar
 Fixed values are also specified as an array, however, rather than being interpreted as a range, they are (by default) interpreted as a list of values. That is `[1, 2]` is parsed as *only* the values `1` and `2`, whereas as an axis, it would be parsed as *all values between* `1` and `2`. If a range is desired, it can be enabled with the syntax `["range", <min>, <step>, <max>]`. **THIS IS A DIFFERENT ORDER THAN PYTHON!** This will create a range containing all values between `<min>` and `<max>` with step-size `<step>`. The semantics are the same as Julia's `<min>:<step>:<max>` syntax.
 
 ### Overlaying Data
-Overlays allow you to put multiple possible options for a fixed value on the same plot. They take the same form as Fixed-Value Ranges except with an extra leading parameter that specifies which variable should be overlaid. Accepted values are `"T"`, `"u"`, and `"U"`. Thus, an overlay specification may look like `overlay = ["u", 2, 3.5]` or `overlay = ["U", 1, 1, 10]`. The former overlays two plots against each other: One with `μ = 2` and one with `μ = 3.5`. The latter overlays ten plots showcasing values of `U=1` to `U=10` in size `1` increments.
+Overlays allow you to put multiple possible options for a fixed value on the same plot. They take the same form as Fixed-Value Ranges except with an extra leading parameter that specifies which variable should be overlaid. Accepted values are `"T"`, `"u"`, and `"U"`. Thus, an overlay specification may look like `overlay = ["u", 2, 3.5]` or `overlay = ["U", "range", 1, 1, 10]`. The former overlays two plots against each other: One with `μ = 2` and one with `μ = 3.5`. The latter overlays ten plots showcasing values of `U=1` to `U=10` in size `1` increments.
 
 ## Specifying Prefixes
 The `prefixes` parameter allows you to specify one or more resummation methods to include in the plot. The term "prefix" comes from the fact that the name of the resummation method is prefixed to the order in the filename (e.g. `NLCE` for `NLCE_Order_2.csv`).
