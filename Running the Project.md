@@ -57,7 +57,7 @@ This section contains parameters that control which results are computed and plo
 | `u_fixed_plots` | A list of fixed chemical potentials at which to generate plots of observables as functions of temperature. |
 | `overlay_data` | A path to a directory containing CSV files to overlay on the generated plots. (See [Overlaying CSV Data](#overlaying-csv-data)) A value of `"none"` can be used to indicate that no overlay should be used. |
 | `observables` | A three-dimensional array specifying which observables to generate plots for. (See [Specifying the Observables to Plot](#specifying-the-observables-to-plot)) Note that regardless of this value, all computed values (for all observables) will be exported to CSV files. (See [Understanding the Output](#understanding-the-output)) |
-| `nlce_orders` | The NLCE orders to plot. See [TODO] |
+| `nlce_orders` | The NLCE orders to plot. See [Specifying Prefixes](Plotting-Resummation-Output#specifying-prefixes) |
 
 > [!IMPORTANT]
 > Throughout the codebase, (including here), temperature refers to the physical temperature in Kelvin multiplied by the Boltzmann constant ($k_B$). This avoids the need to constantly carry around factors of $k_B$ everywhere.
