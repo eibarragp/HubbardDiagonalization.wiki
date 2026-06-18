@@ -18,6 +18,7 @@ When manually running the project, it reads simulation parameters from `Simulati
 
 > [!NOTE]
 > Developers, please avoid committing changes to just `SimulationConfig.toml` to avoid cluttering up the commit history. At the same time, I'm not going to add it to `.gitignore`, since having a sample config file in the repository is useful. Feel free to commit changes to it as part of changes to other parts of the repo.
+
 In general, the config file is divided into the following sections:
 
 ## `params` (Simulation Parameters)
