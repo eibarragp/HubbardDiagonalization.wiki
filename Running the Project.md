@@ -89,7 +89,7 @@ Once you have configured the simulation parameters to your liking, you can run t
 > You can run `make clean` to delete all files in the `output/` directory in order to start fresh!
 
 ## Multi-Threading
-Some parts of the simulation can take advantage of multiple CPU cores to speed up execution. To enable multi-threading, set the `JULIA_NUM_THREADS` environment variable to the desired number of threads before running the simulation. Additionally, you may allocate additional threads to Julia's garbage collector by setting the `JULIA_NUM_GC_THREADS` environment variable.e See [the Julia documentation](https://docs.julialang.org/en/v1/manual/multi-threading/) for more details. [[TODO: ADD GC Ref]]
+Some parts of the simulation can take advantage of multiple CPU cores to speed up execution. To enable multi-threading, set the `JULIA_NUM_THREADS` environment variable to the desired number of threads before running the simulation. Additionally, you may allocate additional threads to Julia's garbage collector by setting the `JULIA_NUM_GC_THREADS` environment variable.e See the Julia documentation on [multithreading](https://docs.julialang.org/en/v1/manual/multi-threading/) and [GC threads](https://docs.julialang.org/en/v1/manual/memory-management/#GC-Thread-Configuration) for more details.
 
 > [!TIP]
 > If you are running the project manually, you can also use the `--threads` flag to set the number of available threads.
