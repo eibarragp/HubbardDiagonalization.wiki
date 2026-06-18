@@ -34,7 +34,7 @@ Each figure takes the following general parameters
 | `fixed_U` | [Fixed Range](#fixed-value-ranges) | *Inferred from input data* | Specifies the fixed value(s) of U at which to generate plots. |
 | `overlay` | [Overlay](#overlaying-data) | *No overlay* | Allows overlaying multiple plots with various selections for one fixed value. If specified, the corresponding `fixed_X` term is not necessary. |
 | `atol`/`rtol` | Number | `1e-3`/`0.05` | The absolute/relative tolerance within which plots will be considered converged. (See [Convergence Testing](#convergence-testing)) |
-| `name_num_round_digits` | `3` | Integer | The number of digits (after the decimal) to round numbers to in [formatted strings](#formatted-strings). |
+| `name_num_round_digits` | Integer | `3` | The number of digits (after the decimal) to round numbers to in [formatted strings](#formatted-strings). |
 | `prefixes` | Dictionary | `{}` | See [Specifying Prefixes](#specifying-prefixes) |
 | `color_palette` | String | `coolwarm` | The name of a color scheme from `ColorSchemes.jl` to use for determining overlay-plot colors. This should be used instead of `plot_params.color_palette` |
 | `plot_params` | Dictionary | `{}` | Additional parameters to pass to `Plots.jl` when initializing a new figure. |
@@ -72,7 +72,7 @@ Fixed values are also specified as an array, however, rather than being interpre
 Overlays allow you to put multiple possible options for a fixed value on the same plot. They take the same form as Fixed-Value Ranges except with an extra leading parameter that specifies which variable should be overlaid. Accepted values are `"T"`, `"u"`, and `"U"`. Thus, an overlay specification may look like `overlay = ["u", 2, 3.5]` or `overlay = ["U", "range", 1, 1, 10]`. The former overlays two plots against each other: One with `μ = 2` and one with `μ = 3.5`. The latter overlays ten plots showcasing values of `U=1` to `U=10` in size `1` increments.
 
 ## Specifying Prefixes
-The `prefixes` parameter allows you to specify one or more resummation methods to include in the plot. The term "prefix" comes from the fact that the name of the resummation method is prefixed to the order in the filename (e.g. `NLCE` for `NLCE_Order_2.csv`).
+The `prefixes` parameter allows you to specify one or more resummation methods to include in the plot. The term "prefix" comes from the fact that the name of the resummation method is prefixed to the order in the filename (e.g. `NLCE` for `C_spin_NLCE_Order_2.csv`).
 
 The value of `prefixes` should be a dictionary mapping prefix names to their settings. At the moment, the only recognized setting is `orders`, which specifies which orders of the given resummation method to include in the plot. This should be an array of integers. (e.g. `prefixes.NLCE.orders = [1, 2, 3]`) The choice to make each prefix a dictionary was made for readability and to allow for future expansion.
 
